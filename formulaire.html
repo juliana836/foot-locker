@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Données à collecter</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="snow-container"></div>
+
+    <h4 class="mon-super-titre">Découvrir votre cadeau</h4>
+    <img src="chaussure.png" class="game-character" style="width: 300px; margin-bottom: 20px;">
+    <img src="chaussure.png" class="chaussure" style="width: 300px; margin-bottom: 20px;">
+    <div class="form-box">
+        <h3>Données à collecter</h3>
+        <form id="gameForm" onsubmit="submitForm(event)">
+            <label>Email</label>
+            <input type="email" required placeholder="exemple@mail.com">
+
+            <label>Nom</label>
+            <input type="text" required placeholder="Votre nom">
+
+            <label>Prénom</label>
+            <input type="text" id="prenom" required placeholder="Votre prénom">
+
+            <label>Téléphone (optionnel)</label>
+            <input type="tel" placeholder="06 00 00 00 00">
+
+            <div style="text-align: left; margin-top: 15px; font-size: 0.9rem;">
+                <input type="checkbox" required> J'accepte de participer au jeu<br>
+                <input type="checkbox"> Recevoir les offres Foot Locker
+            </div>
+
+            <button type="submit" class="btn-submit">Continuer</button>
+        </form>
+    </div>
+
+    <script>
+        function submitForm(event) {
+            event.preventDefault(); // Empêche le rechargement classique
+            
+            // 1. Récupérer le prénom
+            const prenom = document.getElementById('prenom').value;
+            
+            // 2. Le stocker dans le navigateur pour la page suivante
+            localStorage.setItem('joueurPrenom', prenom);
+            
+            // 3. Aller à la page gagnante
+            window.location.href = "gagnant.html";
+        }
+    </script>
+</body>
+</html>

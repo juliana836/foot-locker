@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calendrier de l'Avent Foot Locker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="titre">  
+        <h1>GRAND JEU</h1>
+        <h2>CALENDRIER DE L'AVANT<br>FOOT LOCKER</h2>
+    <div>
+    <div class="snow-container"></div>
+        
+        <div class="character-section">
+            <img src="perso.png" alt="Père Noël Arbitre" class="game-character">
+            
+            <div class="cta-box">
+                <h3>OUVRIR<br>VOTRE PREMIER<br>CADEAU</h3>
+                <p class="subtitle">Cliquez sur la case du jour !</p>
+            </div>
+        </div>
+
+        <div class="calendar-section">
+            <div class="shoe-container">
+                <img src="0c9cdb9c3b502c8e4927b55094b98047.jpg" alt="Silhouette Chaussure" class="shoe-bg">
+                
+                <div class="calendar-grid">
+                    <div class="day-box">1</div> <div class="day-box">2</div> <div class="day-box">3</div>
+                    <div class="day-box">4</div> <div class="day-box">5</div> <div class="day-box">6</div>
+                    <div class="day-box">7</div> <div class="day-box">8</div> <div class="day-box">9</div>
+                    <div class="day-box">10</div> <div class="day-box">11</div> <div class="day-box">12</div>
+                    <div class="day-box">13</div> <div class="day-box">14</div> <div class="day-box">15</div>
+                    <div class="day-box">16</div> <div class="day-box">17</div> <div class="day-box">18</div>
+                    <div class="day-box">19</div> <div class="day-box">20</div> <div class="day-box">21</div>
+                    <div class="day-box">22</div> <div class="day-box">23</div> <div class="day-box">24</div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const boxes = document.querySelectorAll('.day-box');
+        boxes.forEach(box => {
+            box.addEventListener('click', function() {
+                // Change la couleur quand on clique
+                this.style.backgroundColor = "#333"; 
+                this.style.borderColor = "#333";
+                window.location.href = "ouverture.html"; // Redirige vers le formulaire
+            });
+        });
+    </script>
+</body>
+</html>

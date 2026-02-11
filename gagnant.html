@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Félicitations !</title>
+    <link rel="stylesheet" href="style.css">
+    <style>
+        /* CSS spécifique pour les confettis dorés de cette page */
+        .confetti {
+            position: fixed; top: -10px; z-index: 5;
+            width: 15px; height: 30px; background-color: #ffd700;
+        }
+    </style>
+</head>
+<body>
+    <div class="snow-container"></div>
+
+    <div id="confetti-wrapper"></div>
+
+    <div class="winner-box">
+        <h1>FÉLICITATIONS <span id="playerName" style="color: gold;"></span> !</h1>
+        
+        <img src="lot-gagnant.png" alt="Lot Gagné" class="prize-img" "> 
+
+        <p style="margin-top: 30px; font-size: 1.2rem;">Félicitation pour le lot gagné !</p>
+        <p style="opacity: 0.8;">Retentez votre chance demain.</p>
+    </div>
+
+    <script>
+        // 1. Récupérer le prénom stocké
+        const nom = localStorage.getItem('joueurPrenom');
+        if (nom) {
+            document.getElementById('playerName').innerText = nom;
+        }
+
+        // 2. Script simple pour générer des confettis
+        const colors = ['#ffd700', '#ffcc00', '#ffffff', '#d4af37'];
+        const wrapper = document.getElementById('confetti-wrapper');
+
+        for (let i = 0; i < 50; i++) {
+            const conf = document.createElement('div');
+            conf.classList.add('confetti');
+            conf.style.left = Math.random() * 100 + 'vw';
+            conf.style.animationDuration = (Math.random() * 3 + 2) + 's';
+            conf.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            wrapper.appendChild(conf);
+        }
+    </script>
+</body>
+</html>

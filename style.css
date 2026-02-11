@@ -1,0 +1,226 @@
+/* style.css */
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Roboto:wght@400;700&display=swap');
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+    background: radial-gradient(circle, #b30000 0%, #5c0000 100%); /* Fond rouge foncé */
+    font-family: 'Roboto', sans-serif;
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    overflow-x: hidden;
+    position: relative;
+}
+
+/* Effet Neige (simple) */
+.snow-container {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;
+    background-image: radial-gradient(white 2px, transparent 2px);
+    background-size: 50px 50px; opacity: 0.3;
+}
+
+h1, h2 { font-family: 'Anton', sans-serif; text-transform: uppercase; letter-spacing: 2px; text-align: center; }
+h3 { font-weight: 400; text-align: center; margin-bottom: 20px; }   
+.mon-super-titre { text-transform: uppercase; text-align: center; font-size: 50px; margin-bottom: 20px}      
+
+/* --- MISE EN PAGE PRINCIPALE (MODIFIÉE POUR ACCUEILLIR LA NOUVELLE STRUCTURE) --- */
+.titre {
+    margin-top: 40px;
+    z-index: 10;
+}   
+
+.game-character {
+    position: absolute;
+    bottom: -400px;      
+    left: -350px;   
+    height: 250px;
+}
+.main-container {
+    display: flex; 
+    flex-wrap: wrap; 
+    justify-content: center; 
+    align-items: center; 
+    gap: 40px; 
+    z-index: 10; 
+    max-width: 1200px;
+    width: 100%;
+    padding: 20px;
+}
+
+/* --- PARTIE GAUCHE : LE PERSONNAGE ET LE BOUTON --- */
+.character-section {
+    flex: 1;
+    min-width: 300px;
+    text-align: center;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.character-section img {
+    max-width: 100%; 
+    height: auto; 
+    border-radius: 10px;
+    filter: drop-shadow(0 10px 15px rgba(0,0,0,0.5));
+}
+
+/* Le bouton flottant "Ouvrir" par-dessus le personnage */
+.cta-box {
+    position: absolute;
+    top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(100, 0, 0, 0.7); 
+    backdrop-filter: blur(5px);
+    padding: 20px 30px;
+    border-radius: 15px;
+    border: 1px solid rgba(255,255,255,0.3);
+    text-align: center;
+    box-shadow: 0 10px 20px rgba(0,0,0,0.5);
+    z-index: 10;
+}
+
+.cta-btn {
+    display: inline-block;
+    background-color: #fff;
+    color: #990000;
+    padding: 10px 20px;
+    text-decoration: none;
+    border-radius: 20px;
+    font-weight: bold;
+    font-family: 'Anton', sans-serif;
+    letter-spacing: 1px;
+    margin-top: 10px;
+    transition: transform 0.2s;
+}
+.cta-btn:hover { transform: scale(1.1); }
+
+/* --- PARTIE DROITE : LA CHAUSSURE ET LA GRILLE --- */
+.calendar-section {
+    flex: 1.5;
+    min-width: 350px;
+    display: flex;
+    justify-content: center;
+    position: relative;
+}
+
+.shoe-container {
+    position: relative;
+    width: 100%;
+    max-width: 700px; /* Taille max de la chaussure */
+}
+
+/* L'image de la chaussure en fond */
+.shoe-bg {
+    width: 100%;
+    display: block;
+    filter: drop-shadow(0 0 15px rgba(255,255,255,0.2));
+}
+
+/* La grille superposée */
+.calendar-grid {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    display: flex;
+    flex-wrap: wrap;
+    align-content: center; /* Centre verticalement dans la chaussure */
+    justify-content: center; /* Centre horizontalement */
+    padding: 15% 5%; /* Marges intérieures pour ne pas dépasser des bords */
+}
+
+/* --- LES CASES DU JOUR (Style rayé Foot Locker conservé) --- */
+.day-box {
+    width: 45px; height: 45px;
+    margin: 5px;
+    background: white; color: #b30000;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: bold; font-size: 1.1rem;
+    cursor: pointer; border: 2px solid white;
+    transition: 0.3s;
+    box-shadow: 2px 2px 5px rgba(0,0,0,0.5);
+}
+
+/* Effet rayures (Noir et Blanc ou Rouge et Blanc selon votre goût) */
+.day-box:nth-child(even) { 
+    background: black; 
+    color: white; 
+    border-color: black; 
+} 
+
+.day-box:hover { 
+    transform: scale(1.2) rotate(10deg); 
+    z-index: 20; 
+    background: gold;
+    color: black;
+    border-color: gold;
+}
+
+/* --- Styles spécifiques Page 2 (Formulaire) --- */
+.form-box {
+    background: rgba(100, 0, 0, 0.6);
+    backdrop-filter: blur(10px);
+    padding: 40px;
+    border-radius: 20px;
+    width: 90%; max-width: 500px;
+    border: 1px solid rgba(255,255,255,0.2);
+    z-index: 10;
+}
+input[type="text"], input[type="email"], input[type="tel"] {
+    width: 100%; padding: 15px; margin: 10px 0;
+    border-radius: 8px; border: none;
+    background: rgba(255,255,255,0.8);
+}
+.btn-submit {
+    width: 100%; padding: 15px; margin-top: 20px;
+    background: #d4af37; /* Couleur Or */
+    color: black; font-weight: bold; border: none; border-radius: 8px;
+    cursor: pointer; text-transform: uppercase; font-size: 1.1rem;
+}
+.btn-submit:hover { background: #fff; }
+
+.bouton-ouvrir {
+    padding: 15px 30px;
+    background-color: #ffffff; 
+    color: #990000; 
+    font-weight: 900;
+    font-style: normal;
+    border-radius: 5px;
+    bottom: 130px;
+    position: absolute;
+}
+
+/* --- Styles spécifiques Page 3 (Gagnant) --- */
+.winner-box { text-align: center; z-index: 10; }
+.prize-img { max-width: 300px; margin: 20px auto; display: block; filter: drop-shadow(0 0 20px gold); }
+.confetti { position: absolute; width: 10px; height: 10px; background: gold; animation: fall 3s infinite linear; }
+
+@keyframes fall {
+    0% { transform: translateY(-100vh) rotate(0deg); }
+    100% { transform: translateY(100vh) rotate(360deg); }
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 768px) {
+    .main-container {
+        flex-direction: column;
+    }
+    
+    .cta-box {
+        position: relative;
+        top: auto; left: auto;
+        transform: none;
+        margin-top: -30px;
+        margin-bottom: 20px;
+    }
+
+    .day-box {
+        width: 30px; height: 30px;
+        font-size: 0.8rem;
+        margin: 2px;
+    }
+}
